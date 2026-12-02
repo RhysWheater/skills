@@ -76,6 +76,12 @@ Language-specific coding patterns and idioms that linters cannot enforce — err
 - **`python-patterns`** (`/coding-style:python-patterns`) — Extensible ruleset for Python code patterns. Currently covers: signal failure with exceptions (not return values/None).
 - **`aws-patterns`** (`/coding-style:aws-patterns`) — Extensible ruleset for AWS infrastructure patterns. Currently covers: CloudWatch dimensions must add information (no redundant environment dimensions in single-env accounts).
 
+### `teaching`
+
+Evidence-based pedagogy for agents that write teaching materials. Designed to run alongside `teach` skills: `teach` owns workspace and format, `pedagogy` owns what goes inside.
+
+- **`pedagogy`** (`/teaching:pedagogy`) — Instructional design for lessons, tutorials, courses, quizzes, study plans, and live tutoring. 7-step design workflow, routing by content type, LLM-default traps, on-demand technique references (design, instruction, practice, assessment, motivation, myths, tutoring), review rubric, and cold-learner simulation. Backed by `research/` (~117 technique files tagged strong / moderate / weak / contested / debunked; start at `research/INDEX.md`).
+
 ## Layout
 
 ```
@@ -105,12 +111,20 @@ skills/
     │       │   └── SKILL.md     # build-from-Matt-artifacts reference
     │       └── walkthrough/
     │           └── SKILL.md     # weekly architecture walkthrough workflow
-    └── coding-style/
+    ├── coding-style/
+    │   ├── .claude-plugin/
+    │   │   └── plugin.json      # plugin manifest
+    │   └── skills/
+    │       ├── python-patterns/
+    │       │   └── SKILL.md     # extensible Python pattern rules
+    │       └── aws-patterns/
+    │           └── SKILL.md     # extensible AWS infrastructure rules
+    └── teaching/
         ├── .claude-plugin/
         │   └── plugin.json      # plugin manifest
+        ├── research/            # evidence base, one file per technique
         └── skills/
-            ├── python-patterns/
-            │   └── SKILL.md     # extensible Python pattern rules
-            └── aws-patterns/
-                └── SKILL.md     # extensible AWS infrastructure rules
+            └── pedagogy/
+                ├── SKILL.md     # design workflow + routing
+                └── references/  # technique refs, rubric, cold-learner sim
 ```

@@ -1,0 +1,17 @@
+# Memory & retrieval: technique index
+- retrieval-practice-testing-effect.md | strong
+- spaced-practice.md | strong
+- successive-relearning.md | moderate
+- interleaving.md | moderate
+- desirable-difficulties.md | moderate
+- storage-vs-retrieval-strength.md | moderate
+- generation-effect.md | strong
+- elaborative-interrogation.md | moderate
+- self-explanation.md | moderate
+- forgetting-curve.md | strong
+- feedback-timing.md | contested (feedback strong; timing contested)
+- pretesting-prequestions.md | moderate
+- question-format-and-lures.md | moderate
+- mnemonics-loci-keyword.md | moderate (narrow scope)
+- overlearning.md | moderate
+- sleep-consolidation.md | moderate

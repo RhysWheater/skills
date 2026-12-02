@@ -1,0 +1,24 @@
+# Assessment, Feedback & Objectives — index
+
+- blooms-taxonomy-revised.md — contested
+- learning-objectives.md — moderate
+- backward-design-ubd.md — weak
+- constructive-alignment.md — weak
+- formative-assessment.md — moderate (0.4-0.7 effect contested; ~0.2 in Kingston & Nash)
+- feedback-levels-hattie-timperley.md — moderate
+- feedback-interventions-kluger-denisi.md — moderate (d=.41, >38% negative verified; FIT theory "preliminary", mostly non-educational data)
+- feedback-meta-analysis-wisniewski.md — strong
+- feedback-timing.md — contested
+- hypercorrection-effect.md — moderate
+- multiple-choice-item-writing-haladyna.md — moderate
+- mc-number-of-options.md — moderate
+- misconception-based-distractors.md — moderate
+- concept-inventories.md — moderate
+- retrieval-practice-mc-feedback.md — moderate (testing>restudy strong; recall>MC only lab+feedback; classroom MC = recall, Yang 2021)
+- rubrics.md — moderate
+- mastery-learning.md — moderate
+- bloom-two-sigma-critique.md — contested
+- deliberate-practice.md — contested
+- transfer-of-learning.md — moderate
+- authentic-assessment.md — weak
+- knowledge-components-learning-curves.md — moderate

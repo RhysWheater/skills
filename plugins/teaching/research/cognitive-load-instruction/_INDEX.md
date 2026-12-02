@@ -1,0 +1,25 @@
+# Index: cognitive-load-instruction
+
+- Cognitive load theory (3 loads): moderate - cognitive-load-theory.md
+- Worked-example effect: strong - worked-example-effect.md
+- Completion problems / fading: moderate - completion-problems-and-fading.md
+- Expertise reversal effect: strong - expertise-reversal-effect.md
+- Split attention / contiguity: strong - split-attention-contiguity.md
+- Coherence principle: moderate - coherence-principle.md
+- Redundancy principle: weak - redundancy-principle.md
+- Modality / dual coding: moderate - modality-and-dual-coding.md
+- Signaling: moderate - signaling-principle.md
+- Segmenting: moderate - segmenting-principle.md
+- Strong guidance vs discovery: strong - guidance-vs-discovery.md
+- Productive failure: moderate - productive-failure.md
+- Rosenshine's principles: moderate - rosenshine-principles.md
+- Concreteness fading: moderate - concreteness-fading.md
+- Analogies / contrasting cases: moderate - analogies-and-contrasting-cases.md
+- Advance organizers: weak - advance-organizers.md
+- Sequencing / chunking / prerequisites: moderate - sequencing-chunking-prerequisites.md
+- Expert blind spot / curse of knowledge: moderate - expert-blind-spot-curse-of-knowledge.md
+- Refutation texts / misconceptions: contested - refutation-texts-misconceptions.md
+- Learning styles: debunked - learning-styles.md
+- Learning pyramid: debunked - learning-pyramid.md
+- Concrete vs generic examples (Kaminski 2008 and critiques): contested - concrete-vs-generic-examples-kaminski.md
+- Worked examples origins (Sweller & Cooper 1985, Cooper & Sweller 1987): moderate - worked-examples-origins-sweller-cooper.md

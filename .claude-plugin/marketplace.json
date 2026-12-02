@@ -12,6 +12,10 @@
     {
       "name": "coding-style",
       "source": "./plugins/coding-style"
+    },
+    {
+      "name": "teaching",
+      "source": "./plugins/teaching"
     }
   ]
 }
