@@ -7,14 +7,14 @@
 #
 # What it does:
 #   1. Bumps the version in every plugin.json (semver component you choose)
-#   2. Deletes the local plugin cache (~/.claude/plugins/cache/skills/)
+#   2. Deletes the local plugin cache (~/.claude/plugins/cache/rhys-skills/)
 #   3. Commits and pushes
 
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BUMP="${1:-patch}"
-CACHE_DIR="$HOME/.claude/plugins/cache/skills"
+CACHE_DIR="$HOME/.claude/plugins/cache/rhys-skills"
 
 bump_version() {
   local ver="$1"

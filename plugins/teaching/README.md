@@ -12,7 +12,7 @@ Claude Code plugin with one skill, `pedagogy`: evidence-based instructional desi
 
 ```
 /plugin marketplace add RhysWheater/skills
-/plugin install teaching@skills
+/plugin install teaching@rhys-skills
 ```
 
 ## Caveats

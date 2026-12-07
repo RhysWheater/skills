@@ -6,7 +6,7 @@ Rhys Wheater's personal [Claude Code](https://code.claude.com) plugin **marketpl
 
 ```
 /plugin marketplace add RhysWheater/skills
-/plugin install process@skills
+/plugin install process@rhys-skills
 ```
 
 ## Add a new plugin
@@ -27,8 +27,8 @@ Rhys Wheater's personal [Claude Code](https://code.claude.com) plugin **marketpl
 3. Run `./scripts/bump-and-publish.sh major` to bump, clear cache, and push.
 4. In a new Claude Code session:
    ```
-   /plugin marketplace update skills
-   /plugin install <name>@skills
+   /plugin marketplace update rhys-skills
+   /plugin install <name>@rhys-skills
    ```
 
 ## Update after changing skills
@@ -41,20 +41,20 @@ The plugin system caches by version number. Adding or changing skills without bu
 ./scripts/bump-and-publish.sh major  # for breaking changes
 ```
 
-This bumps every `plugin.json` version, nukes the local cache (`~/.claude/plugins/cache/skills/`), commits, and pushes. Start a new Claude Code session afterwards.
+This bumps every `plugin.json` version, nukes the local cache (`~/.claude/plugins/cache/rhys-skills/`), commits, and pushes. Start a new Claude Code session afterwards.
 
 ### Manual alternative (not recommended)
 
 ```
-/plugin marketplace update skills
-/plugin update process@skills
+/plugin marketplace update rhys-skills
+/plugin update process@rhys-skills
 ```
 
 If that still doesn't work, force reinstall:
 
 ```
-/plugin uninstall process@skills
-/plugin install process@skills
+/plugin uninstall process@rhys-skills
+/plugin install process@rhys-skills
 ```
 
 ## Plugins
