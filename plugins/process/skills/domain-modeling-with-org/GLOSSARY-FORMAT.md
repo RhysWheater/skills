@@ -1,4 +1,4 @@
-# CONTEXT.org format
+# GLOSSARY.org format
 
 The glossary, as an Org file. Each term is a headline carrying data (ID, aliases-to-avoid, tags) and `id:` links to related terms, so the glossary is a navigable graph rather than a flat list. See [ORG-PRIMER.md](ORG-PRIMER.md) for any feature below.
 
@@ -52,18 +52,18 @@ The glossary, as an Org file. Each term is a headline carrying data (ID, aliases
 
 ## Single vs multi-context repos
 
-**Single context (most repos):** one `CONTEXT.org` at the repo root.
+**Single context (most repos):** one `GLOSSARY.org` at the repo root.
 
-**Multiple contexts:** a `CONTEXT-MAP.org` at the root lists the contexts, where each lives, and how they relate. Use `id:` links so the map is navigable:
+**Multiple contexts:** a `GLOSSARY-MAP.org` at the root lists the contexts, where each lives, and how they relate. Use `id:` links so the map is navigable:
 
 ```org
-#+TITLE: Context Map
+#+TITLE: Glossary Map
 #+STARTUP: showall
 
 * Contexts
-- [[file:src/ordering/CONTEXT.org][Ordering]] — receives and tracks customer orders
-- [[file:src/billing/CONTEXT.org][Billing]] — generates invoices and processes payments
-- [[file:src/fulfillment/CONTEXT.org][Fulfillment]] — warehouse picking and shipping
+- [[file:src/ordering/GLOSSARY.org][Ordering]] — receives and tracks customer orders
+- [[file:src/billing/GLOSSARY.org][Billing]] — generates invoices and processes payments
+- [[file:src/fulfillment/GLOSSARY.org][Fulfillment]] — warehouse picking and shipping
 
 * Relationships
 - *Ordering → Fulfillment*: Ordering emits ~OrderPlaced~; Fulfillment consumes it to start picking.
@@ -73,8 +73,8 @@ The glossary, as an Org file. Each term is a headline carrying data (ID, aliases
 
 Infer the structure:
 
-- `CONTEXT-MAP.org` exists → multiple contexts; read it to find them.
-- Only a root `CONTEXT.org` → single context.
-- Neither → create a root `CONTEXT.org` lazily when the first term resolves.
+- `GLOSSARY-MAP.org` exists → multiple contexts; read it to find them.
+- Only a root `GLOSSARY.org` → single context.
+- Neither → create a root `GLOSSARY.org` lazily when the first term resolves.
 
 When multiple contexts exist, infer which one the current topic belongs to. If unclear, ask.

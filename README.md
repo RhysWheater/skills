@@ -63,10 +63,19 @@ If that still doesn't work, force reinstall:
 
 Skills about *how to work* — planning, domain modelling, and method. Derived from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT), adapted to emit Emacs Org-mode files.
 
-- **`grill-with-org`** (`/process:grill-with-org`) — Stress-test a plan against your project's language and documented decisions, one question at a time, capturing the results as **Emacs Org-mode** living documentation (`CONTEXT.org`, `decisions.org`). Treats docs as a queryable data model — headlines carry IDs, property drawers, tags and TODO/agenda state — so the glossary becomes a navigable graph and decisions become a column-view table.
-- **`to-prd-with-org`** (`/process:to-prd-with-org`) — Synthesize conversation context into a structured PRD in `prd.org` with TODO lifecycle (`DRAFT` → `READY` → `DONE`), `id:` links to glossary and decisions, column-view dashboard, and agenda integration.
-- **`to-issues-with-org`** (`/process:to-issues-with-org`) — Break a plan or PRD into independently-grabbable vertical-slice work items in `backlog.org` with TODO states, `id:`-linked dependency graph, `:hitl:`/`:afk:` tags, and a quiz loop before writing.
-- **`codeit`** (`/process:codeit`) — Reference for building from Matt Pocock's planning artifacts (`GLOSSARY.md`, ADRs, spec, tickets with blocking edges) when another skill such as `/poteto-mode` drives implementation. Covers frontier-only ticket work, glossary/ADR discipline, spec-conformance review, and passing its path to subagents. Use: `/poteto-mode <task>; load codeit first`.
+**Prerequisite:** [`mattpocock-skills`](https://github.com/mattpocock/skills) ≥1.3 from `claude-plugins-official`. It is declared as a dependency in `marketplace.json`, so it installs automatically. The org suite reuses the upstream engineering flow (`/to-spec`, `/to-tickets`, `/implement`, `/implement-spec`, `/wayfinder`, `/triage`, `/code-review`) unchanged, by pointing its per-repo config at Org files.
+
+- **`setup-matt-pocock-skills-with-org`** (`/process:setup-matt-pocock-skills-with-org`): run once per repo. Writes `docs/agents/{issue-tracker,domain,triage-labels}.md` so the upstream skills use `tracker.org` as the issue tracker and `GLOSSARY.org` / `decisions.org` as domain docs:
+  - Specs, tickets and wayfinder maps are tagged headlines in `tracker.org`, with children nested under parents.
+  - Blocking uses org-edna `:BLOCKER:`.
+  - Triage labels are Org tags.
+  - Offers to migrate the legacy `CONTEXT.org`, `prd.org` and `backlog.org`.
+- **`domain-modeling-with-org`** (`/process:domain-modeling-with-org`): the Org counterpart of upstream `domain-modeling`.
+  - `GLOSSARY.org` holds one headline per term, with `:ID:`, `:AVOID:` and `id:` links. `decisions.org` holds one ADR per headline, viewable as a column-view table.
+  - Unresolved terms and open questions become `TODO`s.
+  - It also holds the suite's single `ORG-PRIMER.md`.
+- **`grill-with-org`** (`/process:grill-with-org`): a thin wrapper that runs upstream `/grilling` plus `domain-modeling-with-org`. The Org counterpart of `grill-with-docs`.
+- **`codeit`** (`/process:codeit`) — Reference for building from Matt Pocock's planning artifacts (glossary, decisions, spec, tickets with blocking edges, in markdown or Org, located via `docs/agents/`) when another skill such as `/poteto-mode` drives implementation. Covers frontier-only ticket work, glossary/ADR discipline, spec-conformance review, and passing its path to subagents. Use: `/poteto-mode <task>; load codeit first`.
 - **`walkthrough`** (`/process:walkthrough`) — Run weekly architecture walkthroughs of microservice repos to build a mental model. Claude investigates and draws diagrams (dot/PlantUML, PNG) and reviews; the user writes the prose. Review sorts claims into Errors/Nuances/Gaps, labels verified vs inferred, and leaves open questions in the org file.
 
 ### `coding-style`
@@ -95,18 +104,17 @@ skills/
     │   ├── .claude-plugin/
     │   │   └── plugin.json      # plugin manifest
     │   └── skills/
+    │       ├── setup-matt-pocock-skills-with-org/
+    │       │   ├── SKILL.md
+    │       │   ├── LICENSE
+    │       │   └── *-org.md     # docs/agents templates (tracker, domain, triage)
+    │       ├── domain-modeling-with-org/
+    │       │   ├── SKILL.md
+    │       │   ├── LICENSE
+    │       │   └── *.md         # org primer + GLOSSARY.org / decisions.org formats
     │       ├── grill-with-org/
-    │       │   ├── SKILL.md
-    │       │   ├── LICENSE
-    │       │   └── references/  # org primer + CONTEXT.org / decisions.org formats
-    │       ├── to-prd-with-org/
-    │       │   ├── SKILL.md
-    │       │   ├── LICENSE
-    │       │   └── references/  # org primer + PRD format + decisions format
-    │       ├── to-issues-with-org/
-    │       │   ├── SKILL.md
-    │       │   ├── LICENSE
-    │       │   └── references/  # org primer + backlog format + decisions format
+    │       │   ├── SKILL.md     # wrapper: grilling + domain-modeling-with-org
+    │       │   └── LICENSE
     │       ├── codeit/
     │       │   └── SKILL.md     # build-from-Matt-artifacts reference
     │       └── walkthrough/

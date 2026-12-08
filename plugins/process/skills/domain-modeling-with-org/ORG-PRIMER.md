@@ -1,6 +1,6 @@
-# Org-mode features this skill relies on
+# Org-mode features the org suite relies on
 
-This skill emits Org files that double as a queryable data model. This primer covers exactly the features the two file formats use and why each one matters.
+The org suite (glossary, decisions, tracker) emits Org files that double as a queryable data model. This primer covers the features those formats use and why each matters. It is the single primer for the suite; other skills point here.
 
 ## Headlines and tags
 
@@ -10,7 +10,7 @@ A headline starts with one or more `*`. Tags are colon-delimited and right-align
 * Order  :ordering:domain:
 ```
 
-Tags group and filter. In this skill they mark **which bounded context** a term/decision belongs to (`:ordering:`, `:billing:`) and the **topic** (`:arch:`, `:domain:`, `:integration:`). The user can build a sparse tree of one tag with `C-c \` or filter the agenda by tag with `/`.
+Tags group and filter. They mark **which bounded context** a headline belongs to (`:ordering:`, `:billing:`), the **topic** (`:arch:`, `:domain:`, `:integration:`), and in `tracker.org` the **kind** (`:spec:`, `:ticket:`, `:wayfinder_map:`) and **triage role** (`:ready_for_agent:`). Org tags allow only letters, digits, `_` and `@`, so hyphenated labels become underscores. The user can build a sparse tree of one tag with `C-c \` or filter the agenda by tag with `/`.
 
 `#+FILETAGS: :decision:` at the top of a file applies a tag to *every* headline in it — use it so a whole file is filterable at once.
 
@@ -28,10 +28,10 @@ A `:PROPERTIES:`/`:END:` block immediately under a headline holds key–value me
   An request placed by a Customer for goods.
 ```
 
-Properties are the heart of "org as data". This skill uses:
+Properties are the heart of "org as data". The suite uses:
 
 - `:ID:` — a stable unique identifier for the headline (see below).
-- `:AVOID:` — glossary aliases that should NOT be used (the org-native version of grill-with-docs' "_Avoid_:" line).
+- `:AVOID:` — glossary aliases that should NOT be used (the org-native version of upstream glossary's "_Avoid_:" line).
 - `:DATE:` — when a decision was made, as an inactive timestamp `[YYYY-MM-DD]` (inactive = won't clutter the agenda as a deadline).
 
 Custom property names are free-form; pick stable ones and reuse them so column view and `org-map-entries` can rely on them.
@@ -62,16 +62,14 @@ An [[id:cust-customer][Customer]] places an [[id:ord-order][Order]].
 A headline can carry a TODO keyword right after the stars. Define the allowed sequence per-file:
 
 ```org
-#+TODO: TODO(t) | APPROVED(a) CANCELLED(c)
+#+TODO: TODO(t) | ACCEPTED(a) DEPRECATED(d) SUPERSEDED(s)
 ```
 
-Words before the `|` are "open" (show as actionable); words after are "resolved". All open items use a single `TODO` state — find them across the project with `grep -r "^\* TODO" .`.
+Words before the `|` are "open" (show as actionable); words after are "resolved". All open items use a single `TODO` state — find them across the project with `grep -rn "^\*\+ TODO" --include=*.org .`.
 
-Each file type has its own closed states:
-
-- **prd.org:** `TODO` → `APPROVED` / `CANCELLED`.
 - **decisions.org:** `TODO` → `ACCEPTED` / `DEPRECATED` / `SUPERSEDED`.
-- **CONTEXT.org:** `TODO` marks an unresolved ambiguity. Drop the keyword once resolved.
+- **GLOSSARY.org:** `TODO` marks an unresolved ambiguity. Drop the keyword once resolved.
+- **tracker.org:** `TODO` → `DONE` / `CANCELLED`. Triage state lives in tags, not keywords.
 
 ## Column view — the decisions table
 
@@ -81,7 +79,7 @@ Each file type has its own closed states:
 #+COLUMNS: %35ITEM(Decision) %TODO(Status) %DATE %TAGS
 ```
 
-With the cursor on a headline, `C-c C-x C-c` opens the column view: every decision rendered as a sortable table of Status / Date / Tags. `q` exits. This is the single biggest reason to keep all decisions in one file rather than one-file-per-ADR — you get an at-a-glance dashboard of every architectural decision for free. The numbers are column widths; the `(Label)` renames the column header.
+With the cursor on a headline, `C-c C-x C-c` opens the column view: every decision rendered as a sortable table of Status / Date / Tags. `q` exits. The numbers are column widths; the `(Label)` renames the column header.
 
 ## Agenda
 
@@ -91,3 +89,21 @@ With the cursor on a headline, `C-c C-x C-c` opens the column view: every decisi
 
 `[2026-06-05]` (square brackets) is an *inactive* timestamp — recorded for data, ignored by the agenda's date scan. `<2026-06-05>` (angle brackets) is *active* and would show as a scheduled/deadline item. Decision dates use **inactive** form — they're a record, not a deadline.
 
+
+## Nesting — parent/child for free
+
+A headline's children are the headlines one level deeper beneath it. `tracker.org` uses this for every parent/child relationship upstream expresses as sub-issues: a spec's tickets, a wayfinder map's decision tickets. `org-enforce-todo-dependencies` (built in) stops a parent going `DONE` while a child is still `TODO`.
+
+## Blocking — org-edna
+
+[org-edna](https://elpa.gnu.org/packages/org-edna.html) adds a `:BLOCKER:` property. With `(org-edna-mode 1)`, a headline whose blockers aren't all `DONE`/`CANCELLED` can't be marked done, and `org-agenda-dim-blocked-tasks` dims it in the agenda, so the **frontier** (open, unblocked) is visible at a glance:
+
+```org
+* TODO Wire up read projections  :ticket:
+  :PROPERTIES:
+  :ID:       tkt-wire-projections
+  :BLOCKER:  ids("tkt-setup-event-bus" "tkt-define-schema")
+  :END:
+```
+
+`ids(...)` takes space-separated, double-quoted `:ID:` values, with no `id:` prefix or brackets. Agents don't need Emacs: they read the property and check each listed ID's TODO state in the file.

@@ -1,6 +1,6 @@
 ---
 name: codeit
-description: "Build from Matt Pocock's planning artifacts (GLOSSARY.md, ADRs, spec, tickets with blocking edges) when another skill, such as /poteto-mode, drives the implementation. Load before turning a spec or tickets into code, naming things in a repo with a GLOSSARY.md, or working a ticket graph."
+description: "Build from Matt Pocock's planning artifacts (glossary, ADRs/decisions, spec, tickets with blocking edges; markdown or Org) when another skill, such as /poteto-mode, drives the implementation. Load before turning a spec or tickets into code, naming things in a repo with a GLOSSARY.md or GLOSSARY.org, or working a ticket graph."
 ---
 
 # Codeit
@@ -13,30 +13,30 @@ Put this skill's absolute path in every subagent brief, after any line the drivi
 
 ## Read first
 
-- `docs/agents/*.md`: tracker, labels, domain-doc layout, set by `/setup-matt-pocock-skills`. Follow them over anything assumed here.
-- `GLOSSARY.md` (or `GLOSSARY-MAP.md` in a multi-context repo) and the ADR directory.
+- `docs/agents/*.md`: tracker, labels, domain-doc layout, set by `/setup-matt-pocock-skills` or `/process:setup-matt-pocock-skills-with-org`. They say where tickets, the glossary and decisions live and in what format (markdown or Org). Follow them over anything assumed here.
+- The glossary and decision records `domain.md` points at.
 - The spec: build against it.
 - The ticket(s): the unit of work.
 
-Missing `docs/agents/`: tell the user to run `/setup-matt-pocock-skills`.
+Missing `docs/agents/`: tell the user to run `/setup-matt-pocock-skills` (markdown/GitHub) or `/process:setup-matt-pocock-skills-with-org` (Org).
 
 ## Tickets
 
 - A ticket is self-contained: what to build plus acceptance criteria. Its acceptance criteria are the completion bar; prove each one.
-- Locate tickets per the tracker doc: local `.scratch/<feature>/issues/NN-slug.md` (blocking edges as text, blockers numbered first), or native tracker issues with blocking links.
+- Locate tickets, their blocking edges, and the frontier exactly as the tracker doc describes.
 - Work the **frontier**: tickets whose blockers are all done. Parallelise only across the frontier, one agent per ticket.
-- On finish, update the ticket per the tracker doc: tick criteria and mark done locally, or close the issue natively.
+- On finish, close the ticket the way the tracker doc says: tick criteria, mark done.
 
 ## Glossary
 
 - Use glossary terms exactly, in code, names, commits, and reports. Stretching a term muddies the domain.
-- A needed concept missing from the glossary → add it with `/domain-modeling` (definition per its GLOSSARY-FORMAT).
-  - Only the orchestrator (main chat) edits `GLOSSARY.md`. Subagents report the missing term and continue.
+- A needed concept missing from the glossary → add it with the domain-modeling skill `domain.md` names.
+  - Only the orchestrator (main chat) edits the glossary. Subagents report the missing term and continue.
   - Surface every glossary change in the final report.
 
-## ADRs and spec
+## Decisions and spec
 
-A ticket or code that conflicts with an ADR or the spec means the design needs revisiting and a new decision. Stop that ticket, report the conflict, and wait. Do not deviate or work around it.
+A ticket or code that conflicts with a recorded decision (ADR) or the spec means the design needs revisiting and a new decision. Stop that ticket, report the conflict, and wait. Do not deviate or work around it.
 
 ## Review
 
