@@ -78,12 +78,9 @@ Skills about *how to work* — planning, domain modelling, and method. Derived f
 - **`codeit`** (`/process:codeit`) — Reference for building from Matt Pocock's planning artifacts (glossary, decisions, spec, tickets with blocking edges, in markdown or Org, located via `docs/agents/`) when another skill such as `/poteto-mode` drives implementation. Covers frontier-only ticket work, glossary/ADR discipline, spec-conformance review, and passing its path to subagents. Use: `/poteto-mode <task>; load codeit first`.
 - **`walkthrough`** (`/process:walkthrough`) — Run weekly architecture walkthroughs of microservice repos to build a mental model. Claude investigates and draws diagrams (dot/PlantUML, PNG) and reviews; the user writes the prose. Review sorts claims into Errors/Nuances/Gaps, labels verified vs inferred, and leaves open questions in the org file.
 
-### `coding-style`
+### Coding standards
 
-Language-specific coding patterns and idioms that linters cannot enforce — error handling strategies, control flow patterns, API design rules.
-
-- **`python-patterns`** (`/coding-style:python-patterns`) — Extensible ruleset for Python code patterns. Currently covers: signal failure with exceptions (not return values/None).
-- **`aws-patterns`** (`/coding-style:aws-patterns`) — Extensible ruleset for AWS infrastructure patterns. Currently covers: CloudWatch dimensions must add information (no redundant environment dimensions in single-env accounts).
+Not a plugin. [`templates/CODING_STANDARDS.md`](templates/CODING_STANDARDS.md) holds judgement-call rules (Python, AWS) for `/code-review`'s Standards axis. Copy into a repo root (or point the repo's `CODING_STANDARDS.md` at it). Mechanical rules go in linters/CI instead.
 
 ### `teaching`
 
@@ -99,6 +96,8 @@ skills/
 │   └── marketplace.json        # marketplace manifest
 ├── scripts/
 │   └── bump-and-publish.sh     # version bump + cache clear + push
+├── templates/
+│   └── CODING_STANDARDS.md     # copy into repos for /code-review
 └── plugins/
     ├── process/
     │   ├── .claude-plugin/
@@ -119,14 +118,6 @@ skills/
     │       │   └── SKILL.md     # build-from-Matt-artifacts reference
     │       └── walkthrough/
     │           └── SKILL.md     # weekly architecture walkthrough workflow
-    ├── coding-style/
-    │   ├── .claude-plugin/
-    │   │   └── plugin.json      # plugin manifest
-    │   └── skills/
-    │       ├── python-patterns/
-    │       │   └── SKILL.md     # extensible Python pattern rules
-    │       └── aws-patterns/
-    │           └── SKILL.md     # extensible AWS infrastructure rules
     └── teaching/
         ├── .claude-plugin/
         │   └── plugin.json      # plugin manifest

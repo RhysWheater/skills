@@ -1,15 +1,10 @@
----
-name: python-patterns
-description: "Python coding patterns and idioms for this project. Covers error handling, control flow, and API design conventions that linters cannot enforce. Use when writing or reviewing Python code, generating Python functions, or refactoring Python modules."
----
+# Coding Standards
 
-# Python Patterns
+Judgement-call rules enforced by `/code-review` (Standards axis). Mechanical rules belong in linters/CI, not here.
 
-Apply these rules when writing Python code. This is an extensible ruleset — follow every rule listed below.
+## Python
 
-## Rules
-
-### 1. Signal failure with exceptions, not return values
+### PY-1. Signal failure with exceptions, not return values
 
 **Do:** Raise an exception when an operation fails or encounters an error.
 
@@ -43,7 +38,7 @@ def create_user(email: str) -> tuple[User | None, str | None]:
 
 ---
 
-### 2. Config values are mandatory unless explicitly stated otherwise
+### PY-2. Config values are mandatory unless explicitly stated otherwise
 
 **Do:** Require all config values at startup. Raise a clear error immediately if a value is missing.
 
@@ -84,7 +79,7 @@ else:
 
 ---
 
-### 3. Extract helpers when a function has multiple distinct responsibilities
+### PY-3. Extract helpers when a function has multiple distinct responsibilities
 
 **Do:** Split a function into an orchestrator + private helpers when it handles multiple distinct concerns (e.g. validate, fetch, transform, persist) each with their own error handling.
 
@@ -139,7 +134,7 @@ def publish_artifact(artifact, config):
 
 ---
 
-### 4. Encapsulate side-effects for testability
+### PY-4. Encapsulate side-effects for testability
 
 **Do:** When a function makes **multiple** side-effectful calls (API requests, DB writes, subprocess runs, file I/O), isolate each behind a dedicated helper. Tests then patch the helper directly.
 
@@ -183,4 +178,46 @@ def test_sync_user(mock_db, mock_post, mock_get):
 
 ---
 
-*Add new rules below this line. Number sequentially.*
+## AWS
+
+### AWS-1. CloudWatch dimensions must add information
+
+**Do:** Only add a dimension when it partitions the metric data in a way that isn't already implied by the deployment context.
+
+**Don't:** Add dimensions that are constant for the entire AWS account or deployment unit — they add cardinality cost without providing queryable differentiation.
+
+**Key case — environment dimension:**
+- If each environment (dev, staging, prod) deploys to its own AWS account: **do not** add an environment dimension. The account boundary already separates the data.
+- If multiple environments share an account: an environment dimension **is** appropriate because it provides necessary differentiation.
+
+**Rule of thumb:** Before adding a dimension, ask: "Within this account, can this dimension have more than one value at the same time?" If no, omit it.
+
+```python
+# Good — environments in separate accounts, no environment dimension
+cloudwatch.put_metric_data(
+    Namespace="MyApp/Orders",
+    MetricData=[{
+        "MetricName": "OrdersPlaced",
+        "Value": 1,
+        "Dimensions": [
+            {"Name": "Service", "Value": "checkout"},
+        ],
+    }],
+)
+
+# Bad — environment dimension is redundant when account = environment
+cloudwatch.put_metric_data(
+    Namespace="MyApp/Orders",
+    MetricData=[{
+        "MetricName": "OrdersPlaced",
+        "Value": 1,
+        "Dimensions": [
+            {"Name": "Service", "Value": "checkout"},
+            {"Name": "Environment", "Value": "prod"},  # redundant
+        ],
+    }],
+)
+```
+
+---
+
