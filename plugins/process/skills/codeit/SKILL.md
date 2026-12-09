@@ -15,6 +15,7 @@ Put this skill's absolute path in every subagent brief, after any line the drivi
 
 - `docs/agents/*.md`: tracker, labels, domain-doc layout, set by `/setup-matt-pocock-skills` or `/process:setup-matt-pocock-skills-with-org`. They say where tickets, the glossary and decisions live and in what format (markdown or Org). Follow them over anything assumed here.
 - The glossary and decision records `domain.md` points at.
+- `CODING_STANDARDS.md` (and `CONTRIBUTING.md`) if present: follow them while building, not just at review.
 - The spec: build against it.
 - The ticket(s): the unit of work.
 
@@ -40,7 +41,7 @@ A ticket or code that conflicts with a recorded decision (ADR) or the spec means
 
 ## Review
 
-Run `/code-review` once, against the ticket and spec, for conformance (Spec axis). The driving skill's own verification, proof, and quality passes cover everything else; do not double-review.
+Run `/process:code-review-plus` once over the branch. It covers both axes, Standards (the repo's `CODING_STANDARDS.md` etc.) and Spec (ticket and spec), plus a non-Claude Bedrock seat. Where a documented repo standard conflicts with the driving skill's principles, the repo standard wins. The driving skill's verification and proof passes cover correctness; do not double-review that.
 
 ## Upstream skills
 
