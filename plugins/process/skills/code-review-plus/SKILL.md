@@ -55,7 +55,7 @@ You are reviewing a diff in the repo at <repo root> (your working directory). Yo
 Standards sources: <paths from step 1>. Read them.
 Also apply this smell baseline. A documented repo standard always overrides it. Smells are always judgement calls, never hard violations:
 <the smell baseline, pasted verbatim from upstream code-review step 3>
-Report (a) every place the diff violates a documented standard, citing the file and the rule; (b) any baseline smell, naming it and quoting the hunk. Mark each finding hard or judgement. Skip anything tooling enforces.
+Report (a) every place the diff violates a documented standard, citing the file and the rule; (b) any baseline smell, naming it and quoting the hunk; (c) code larger than its job: hand-rolled logic where a direct vendor CLI or library call would do, a generic tool for a one-off change, inputs or modes the spec never asked for. Name the smaller alternative. Mark each finding hard or judgement. Skip anything tooling enforces.
 
 ## Spec
 Spec: <path>. Report (a) requirements missing or partial; (b) behaviour not asked for (scope creep); (c) requirements implemented wrongly. Quote the spec line for each.
