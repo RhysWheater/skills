@@ -39,6 +39,8 @@ Missing `docs/agents/`: tell the user to run `/setup-matt-pocock-skills` (markdo
 
 A ticket or code that conflicts with a recorded decision (ADR) or the spec means the design needs revisiting and a new decision. Stop that ticket, report the conflict, and wait. Do not deviate or work around it.
 
+The same holds for a fact you find in the environment that contradicts the spec or one of its assumptions: a gate that does not gate, a value the system rejects, live state that differs from what the spec describes. Report it as a question with the evidence; a silent workaround hides a broken assumption from the person who made it.
+
 ## Review
 
 Run `/process:code-review-plus` once over the branch. It covers both axes, Standards (the repo's `CODING_STANDARDS.md` etc.) and Spec (ticket and spec), plus a non-Claude Bedrock seat. Where a documented repo standard conflicts with the driving skill's principles, the repo standard wins. The driving skill's verification and proof passes cover correctness; do not double-review that.
