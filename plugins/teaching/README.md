@@ -11,8 +11,8 @@ Claude Code plugin with one skill, `pedagogy`: evidence-based instructional desi
 ## Install
 
 ```
-/plugin marketplace add RhysWheater/skills
-/plugin install teaching@rhys-skills
+/plugin marketplace add RhysWheater/workbench
+/plugin install teaching@rhys-workbench
 ```
 
 ## Caveats

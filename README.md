@@ -1,12 +1,20 @@
-# Skills
+# Workbench
 
-Rhys Wheater's personal [Claude Code](https://code.claude.com) plugin **marketplace**. Skills are grouped into plugins by theme.
+Rhys Wheater's personal workbench: a [Claude Code](https://code.claude.com) plugin **marketplace** plus standalone scripts and MCP servers.
+
+## Layout
+
+- `plugins/<theme>/` — Claude Code plugins, grouped by theme. Each may bundle `skills/`, an `.mcp.json` + server code, and `bin/` scripts its skills call.
+- `mcp/<server>/` — MCP servers also used outside Claude Code (own package each).
+- `bin/` — standalone personal scripts; add to `PATH`.
+- `scripts/` — repo maintenance (e.g. `bump-and-publish.sh`).
+- `templates/` — file templates.
 
 ## Install
 
 ```
-/plugin marketplace add RhysWheater/skills
-/plugin install process@rhys-skills
+/plugin marketplace add RhysWheater/workbench
+/plugin install process@rhys-workbench
 ```
 
 ## Add a new plugin
@@ -27,8 +35,8 @@ Rhys Wheater's personal [Claude Code](https://code.claude.com) plugin **marketpl
 3. Run `./scripts/bump-and-publish.sh major` to bump, clear cache, and push.
 4. In a new Claude Code session:
    ```
-   /plugin marketplace update rhys-skills
-   /plugin install <name>@rhys-skills
+   /plugin marketplace update rhys-workbench
+   /plugin install <name>@rhys-workbench
    ```
 
 ## Update after changing skills
@@ -41,20 +49,20 @@ The plugin system caches by version number. Adding or changing skills without bu
 ./scripts/bump-and-publish.sh major  # for breaking changes
 ```
 
-This bumps every `plugin.json` version, nukes the local cache (`~/.claude/plugins/cache/rhys-skills/`), commits, and pushes. Start a new Claude Code session afterwards.
+This bumps every `plugin.json` version, nukes the local cache (`~/.claude/plugins/cache/rhys-workbench/`), commits, and pushes. Start a new Claude Code session afterwards.
 
 ### Manual alternative (not recommended)
 
 ```
-/plugin marketplace update rhys-skills
-/plugin update process@rhys-skills
+/plugin marketplace update rhys-workbench
+/plugin update process@rhys-workbench
 ```
 
 If that still doesn't work, force reinstall:
 
 ```
-/plugin uninstall process@rhys-skills
-/plugin install process@rhys-skills
+/plugin uninstall process@rhys-workbench
+/plugin install process@rhys-workbench
 ```
 
 ## Plugins

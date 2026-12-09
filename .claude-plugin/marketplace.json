@@ -1,9 +1,9 @@
 {
-  "name": "rhys-skills",
+  "name": "rhys-workbench",
   "owner": {
     "name": "RhysWheater"
   },
-  "description": "Rhys Wheater's personal skill marketplace, grouped into plugins by theme.",
+  "description": "Rhys Wheater's personal workbench: skills, MCP servers and scripts, grouped into plugins by theme.",
   "plugins": [
     {
       "name": "process",
