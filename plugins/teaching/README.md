@@ -6,6 +6,7 @@ Claude Code plugin with one skill, `pedagogy`: evidence-based instructional desi
 
 - `skills/pedagogy/SKILL.md`: 7-step design workflow, routing by content type, LLM-default traps.
 - `skills/pedagogy/references/`: design, instruction, practice, assessment, motivation, myths, tutoring, review rubric, cold-learner simulation. Loaded on demand.
+- `hooks/`: when any `teach` skill starts (Skill tool or typed `/teach`), injects a reminder to load `pedagogy`. Silent otherwise. Needs `jq`.
 - `research/`: the evidence base. One file per technique (~117), tagged strong / moderate / weak / contested / debunked. Start at `research/INDEX.md`. Files marked ✓ had key claims checked against primary text.
 
 ## Install
